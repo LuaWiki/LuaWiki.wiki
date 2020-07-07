@@ -1,0 +1,9 @@
+欢迎来到LuaWiki的说明页。这个小Wiki将使用MediaWiki语法。
+
+== 开发目标 ==
+成为MediaWiki的一个替代，重新实现一个现代化的Wiki。
+* 基于LPeg的MediaWiki解析器，从MW解析到HTML
+* 用Lua重新实现关键模板，移植维基百科的Lua模块
+* 引入MariaDB作为数据库，设计基础表机构
+* 编辑API和基于Web的编辑器
+* (可能)与维基百科同步、允许使用维基媒体OAuth登录，并保存到维基百科
