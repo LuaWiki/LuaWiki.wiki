@@ -15,3 +15,4 @@
   payload
 }
 ```
+如果不指定function则默认调用main函数，允许不传参数或payload。
