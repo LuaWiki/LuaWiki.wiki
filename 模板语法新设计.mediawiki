@@ -1,0 +1,17 @@
+以Template:Distinguish为例：
+```
+@hatnote{
+  [[File:Confusion grey.svg|24px|link=Wikipedia:消歧义]]
+  '''提示'''：本条目的主题不是
+  @ifnull($text, @join([[$%d*]], isLast ? '、' : '或'))
+  。
+}
+```
+我心目中的模板语法是这样子的。<code>@</code>表示调用，比如@hatnote是说调用hatnote模块，后面<code>{}</code>里面的内容我想称作payload，就像HTTP请求的body那样。<code>$</code>表示参数，如$text表示text这个参数，$1表示第一个编号参数。
+
+完整的模块函数调用语法如下
+```js
+@module:function(arg1, arg2, ...) {
+  payload
+}
+```
