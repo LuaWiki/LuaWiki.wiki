@@ -1,0 +1,10 @@
+没有模板的Markup语法解析永远是容易的。在有模板的情况下，我们就需要考虑模板内容的解析顺序
+
+大概的顺序是这样的：
+# 匹配顶级模板（即并非作为另一个模板其中一个参数的模板）（[https://github.com/AlexanderMisel/LuaWiki/blob/master/template.lua template.lua]）
+# 解析这些顶级模板的模板参数，并
+## 查数据库（缓存），获取模板定义
+## （同时）解析模板参数中嵌套的模板
+# 将模板参数按照参数名称嵌入模板定义的对应位置
+# 用解析好的模板内容替换掉正文的对应地方
+# 进行正文的解析及转换为HTML（[https://github.com/AlexanderMisel/LuaWiki/blob/master/wiki.lua wiki.lua]）
