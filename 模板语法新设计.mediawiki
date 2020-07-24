@@ -3,16 +3,16 @@
 @hatnote{
   [[File:Confusion grey.svg|24px|link=Wikipedia:消歧义]]
   '''提示'''：本条目的主题不是
-  @ifnull($text, @join([[$%d*]], isLast ? '、' : '或'))
+  @ifnull($text, @join({ [[$%d*]] }, isLast ? '、' : '或'))
   。
 }
 ```
-我心目中的模板语法是这样子的。<code>@</code>表示调用，比如@hatnote是说调用hatnote模块，后面<code>{}</code>里面的内容我想称作payload，就像HTTP请求的body那样。<code>$</code>表示参数，如$text表示text这个参数，$1表示第一个编号参数。
+我心目中的模板语法是这样子的。<code>@</code>表示调用，比如@hatnote是说调用hatnote模块，后面<code>{}</code>里面的内容类似于nginx配置里面的block，里面可以无痛直接写wikitext。<code>$</code>表示参数，如$text表示text这个参数，$1表示第一个编号参数。
 
 完整的模块函数调用语法如下
 ```js
-@module:function(arg1, arg2, ...) {
-  payload
-}
+@module:function(arg1, arg2, ...)
 ```
-如果不指定function则默认调用main函数，允许不传参数或payload。
+如果不指定function则默认调用main函数。
+
+正如Lua的函数调用一样，block其实是作为函数参数传进去的。如果有两个参数，必须写成<code>@hatnote(arg1, arg2)</code>，带上两边的括号<code>()</code>，但如果只有一个参数，允许不写。
